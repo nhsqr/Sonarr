@@ -39,7 +39,7 @@ jobs:
             local rid="$1"
             local arch="$2"
             rm -rf "_output/net10.0/${rid}"
-            dotnet publish src/Sonarr.Console/Sonarr.Console.csproj \
+            dotnet publish src/NzbDrone.Console/Sonarr.Console.csproj \
               -c Release \
               -r "${rid}" \
               --self-contained true \
