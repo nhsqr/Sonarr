@@ -11,6 +11,7 @@ using NzbDrone.Core.Exceptions;
 using NzbDrone.Core.Languages;
 using NzbDrone.Core.MetadataSource;
 using NzbDrone.Core.Organizer;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.Test.Framework;
 using NzbDrone.Core.Tv;
 using NzbDrone.Test.Common;
@@ -29,6 +30,10 @@ namespace NzbDrone.Core.Test.TvTests
                 .CreateNew()
                 .With(s => s.Path = null)
                 .Build();
+
+            Mocker.GetMock<INamingProfileService>()
+                  .Setup(s => s.GetDefault())
+                  .Returns(new NamingProfile { Id = 1, Name = "Default", IsDefault = true });
         }
 
         private void GivenValidSeries(int tvdbId)
