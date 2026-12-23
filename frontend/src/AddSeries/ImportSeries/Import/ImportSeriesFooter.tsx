@@ -197,6 +197,7 @@ function ImportSeriesFooter() {
         language: defaultLanguage,
         monitor: defaults.monitor,
         qualityProfileId: defaults.qualityProfileId,
+        namingProfileId: defaults.namingProfileId,
         seasonFolder: defaults.seasonFolder,
         seriesType: defaults.seriesType,
       });

@@ -50,6 +50,7 @@ export const useImportSeries = () => {
             monitored: true,
             monitorNewItems: 'all',
             qualityProfileId: item.qualityProfileId,
+            namingProfileId: item.namingProfileId,
             path: item.path,
             seriesType: item.seriesType,
             language: item.language,

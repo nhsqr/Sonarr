@@ -102,6 +102,7 @@ function AddNewSeriesModalContent({
   const {
     monitor,
     qualityProfileId,
+    namingProfileId,
     rootFolderPath,
     searchForCutoffUnmetEpisodes,
     searchForMissingEpisodes,
@@ -138,6 +139,13 @@ function AddNewSeriesModalContent({
     []
   );
 
+  const handleNamingProfileIdChange = useCallback(
+    ({ value }: InputChanged<string | number>) => {
+      setAddSeriesOption('namingProfileId', value as number);
+    },
+    []
+  );
+
   const handleAddSeriesPress = useCallback(() => {
     addSeries({
       ...series,
@@ -148,6 +156,7 @@ function AddNewSeriesModalContent({
         searchForCutoffUnmetEpisodes: searchForCutoffUnmetEpisodes.value,
       },
       qualityProfileId: qualityProfileId.value,
+      namingProfileId: namingProfileId.value,
       seriesType,
       seasonType,
       language,
@@ -162,6 +171,7 @@ function AddNewSeriesModalContent({
     language,
     monitor,
     qualityProfileId,
+    namingProfileId,
     seasonFolder,
     searchForMissingEpisodes,
     searchForCutoffUnmetEpisodes,
@@ -277,6 +287,17 @@ function AddNewSeriesModalContent({
                   name="qualityProfileId"
                   onChange={handleQualityProfileIdChange}
                   {...qualityProfileId}
+                />
+              </FormRow>
+
+              <FormRow>
+                <FormLabel>{translate('NamingProfile')}</FormLabel>
+
+                <FormInput
+                  type={inputTypes.NAMING_PROFILE_SELECT}
+                  name="namingProfileId"
+                  onChange={handleNamingProfileIdChange}
+                  {...namingProfileId}
                 />
               </FormRow>
 

@@ -10,6 +10,7 @@ import EnhancedSelectInput, {
 } from 'Components/Form/Select/EnhancedSelectInput';
 import LanguageSelectInput from 'Components/Form/Select/LanguageSelectInput';
 import MonitorEpisodesSelectInput from 'Components/Form/Select/MonitorEpisodesSelectInput';
+import NamingProfileSelectInput from 'Components/Form/Select/NamingProfileSelectInput';
 import QualityProfileSelectInput from 'Components/Form/Select/QualityProfileSelectInput';
 import SeriesTypeSelectInput from 'Components/Form/Select/SeriesTypeSelectInput';
 import Button from 'Components/Link/Button';
@@ -30,8 +31,13 @@ function ImportSeriesDefaults({
   isApplyDisabled,
   onApplyDefaults,
 }: ImportSeriesDefaultsProps) {
-  const { monitor, qualityProfileId, seasonFolder, seriesType } =
-    useAddSeriesOptions();
+  const {
+    monitor,
+    qualityProfileId,
+    namingProfileId,
+    seasonFolder,
+    seriesType,
+  } = useAddSeriesOptions();
   const language = useAddSeriesLanguage();
 
   const seasonFolderOptions: EnhancedSelectInputValue<boolean>[] = useMemo(
@@ -77,6 +83,18 @@ function ImportSeriesDefaults({
             name="qualityProfileId"
             value={qualityProfileId}
             modalTitle={translate('QualityProfile')}
+            onChange={handleInputChange}
+          />
+        </div>
+
+        <div className={styles.setting}>
+          <div className={styles.settingLabel}>
+            {translate('NamingProfile')}
+          </div>
+          <NamingProfileSelectInput
+            name="namingProfileId"
+            value={namingProfileId}
+            modalTitle={translate('NamingProfile')}
             onChange={handleInputChange}
           />
         </div>

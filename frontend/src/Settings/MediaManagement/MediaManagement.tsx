@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback } from 'react';
 import Alert from 'Components/Alert';
 import FieldSet from 'Components/FieldSet';
 import Form from 'Components/Form/Form';
@@ -18,9 +18,8 @@ import settingsStyles from 'Settings/Settings.module.css';
 import SettingsPage from 'Settings/SettingsPage';
 import { useIsWindows } from 'System/Status/useSystemStatus';
 import { InputChanged } from 'typings/inputs';
-import { SettingsStateChange } from 'typings/Settings/SettingsState';
 import translate from 'Utilities/String/translate';
-import Naming from './Naming/Naming';
+import NamingProfiles from './Naming/NamingProfiles';
 import AddRootFolder from './RootFolder/AddRootFolder';
 import {
   MediaManagementSettingsModel,
@@ -177,24 +176,8 @@ function MediaManagement() {
     updateSetting,
   } = useManageMediaManagementSettings();
 
-  const [naming, setNaming] = useState<SettingsStateChange>({
-    isSaving: false,
-    hasPendingChanges: false,
-  });
-
-  const saveSettings = useRef<{
-    naming: () => void;
-  }>({
-    naming: () => {},
-  });
-
-  const handleSetNamingSave = useCallback((saveCallback: () => void) => {
-    saveSettings.current.naming = saveCallback;
-  }, []);
-
   const handleSavePress = useCallback(() => {
     saveMediaManagementSettings();
-    saveSettings.current.naming();
   }, [saveMediaManagementSettings]);
 
   const handleInputChange = useCallback(
@@ -210,8 +193,8 @@ function MediaManagement() {
   return (
     <SettingsPage
       title={translate('MediaManagementSettings')}
-      isSaving={isSaving || naming.isSaving}
-      hasPendingChanges={naming.hasPendingChanges || hasPendingChanges}
+      isSaving={isSaving}
+      hasPendingChanges={hasPendingChanges}
       onSavePress={handleSavePress}
     >
       <PageContentBody>
@@ -221,10 +204,7 @@ function MediaManagement() {
             title={translate('MediaManagement')}
           />
 
-          <Naming
-            setChildSave={handleSetNamingSave}
-            onChildStateChange={setNaming}
-          />
+          <NamingProfiles />
 
           {isFetching ? (
             <FieldSet legend={translate('NamingSettings')}>

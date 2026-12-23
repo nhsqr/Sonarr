@@ -11,6 +11,7 @@ interface NewSeriesPayload {
   monitor: SeriesMonitor;
   monitorNewItems: MonitorNewItems;
   qualityProfileId: number;
+  namingProfileId: number;
   seriesType: SeriesType;
   seasonFolder: boolean;
   seasonType: string;
@@ -25,6 +26,7 @@ function getNewSeries(series: Series, payload: NewSeriesPayload) {
     monitor,
     monitorNewItems,
     qualityProfileId,
+    namingProfileId,
     seriesType,
     seasonType,
     language,
@@ -44,6 +46,7 @@ function getNewSeries(series: Series, payload: NewSeriesPayload) {
   series.monitored = true;
   series.monitorNewItems = monitorNewItems;
   series.qualityProfileId = qualityProfileId;
+  series.namingProfileId = namingProfileId;
   series.rootFolderPath = rootFolderPath;
   series.seriesType = seriesType;
   series.seasonType = seasonType;
