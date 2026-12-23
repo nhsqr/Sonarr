@@ -24,6 +24,7 @@ using Sonarr.Api.V3.DownloadClient;
 using Sonarr.Api.V3.EpisodeFiles;
 using Sonarr.Api.V3.Episodes;
 using Sonarr.Api.V3.History;
+using Sonarr.Api.V3.Profiles.Naming;
 using Sonarr.Api.V3.Profiles.Quality;
 using Sonarr.Api.V3.RootFolders;
 using Sonarr.Api.V3.Series;
@@ -48,6 +49,7 @@ namespace NzbDrone.Integration.Test
         public IndexerClient Indexersv3;
         public LogsClient Logs;
         public ClientBase<NamingConfigResource> NamingConfig;
+        public ClientBase<NamingProfileResource> NamingProfiles;
         public NotificationClient Notifications;
         public ClientBase<QualityProfileResource> QualityProfiles;
         public ReleaseClient Releases;
@@ -113,6 +115,7 @@ namespace NzbDrone.Integration.Test
             Indexers = new IndexerClient(RestClient, ApiKey);
             Logs = new LogsClient(RestClient, ApiKey);
             NamingConfig = new ClientBase<NamingConfigResource>(RestClient, ApiKey, "config/naming");
+            NamingProfiles = new ClientBase<NamingProfileResource>(RestClient, ApiKey, "namingprofile");
             Notifications = new NotificationClient(RestClient, ApiKey);
             QualityProfiles = new ClientBase<QualityProfileResource>(RestClient, ApiKey);
             Releases = new ReleaseClient(RestClient, ApiKey);

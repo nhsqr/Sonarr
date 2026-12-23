@@ -105,6 +105,7 @@ interface Series extends ModelBase {
   previousAiring?: string;
   nextAiring?: string;
   qualityProfileId: number;
+  namingProfileId: number;
   ratings: Ratings;
   rootFolderPath: string;
   runtime: number;

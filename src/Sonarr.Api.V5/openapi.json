@@ -5456,6 +5456,298 @@
         }
       }
     },
+    "/api/v5/namingprofile": {
+      "post": {
+        "tags": [
+          "NamingProfile"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NamingProfileResource"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamingProfileResource"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "NamingProfile"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/NamingProfileResource"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v5/namingprofile/{id}": {
+      "delete": {
+        "tags": [
+          "NamingProfile"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "NamingProfile"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NamingProfileResource"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamingProfileResource"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "NamingProfile"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamingProfileResource"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/v5/namingprofile/examples": {
+      "get": {
+        "tags": [
+          "NamingProfile"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "isDefault",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "renameEpisodes",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "replaceIllegalCharacters",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "colonReplacementFormat",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "customColonReplacementFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "multiEpisodeStyle",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "standardEpisodeFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dailyEpisodeFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "animeEpisodeFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seriesFolderFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "seasonFolderFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "specialsFolderFormat",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "resourceName",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamingExampleResource"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v5/namingprofile/schema": {
+      "get": {
+        "tags": [
+          "NamingProfileSchema"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NamingProfileResource"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v5/settings/naming": {
       "get": {
         "tags": [
@@ -7392,6 +7684,14 @@
           },
           {
             "name": "language",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "namingProfileId",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -9869,6 +10169,10 @@
             "type": "string",
             "nullable": true
           },
+          "oidcProviderName": {
+            "type": "string",
+            "nullable": true
+          },
           "logLevel": {
             "type": "string",
             "nullable": true
@@ -10233,6 +10537,11 @@
             "format": "int32",
             "nullable": true
           },
+          "namingProfileId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "language": {
             "$ref": "#/components/schemas/Language"
           },
@@ -10380,6 +10689,10 @@
             "nullable": true
           },
           "qualityProfileId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "namingProfileId": {
             "type": "integer",
             "format": "int32"
           },
@@ -11412,6 +11725,65 @@
             "nullable": true
           },
           "specialsFolderExample": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "NamingProfileResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "isDefault": {
+            "type": "boolean"
+          },
+          "renameEpisodes": {
+            "type": "boolean"
+          },
+          "replaceIllegalCharacters": {
+            "type": "boolean"
+          },
+          "colonReplacementFormat": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "customColonReplacementFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "multiEpisodeStyle": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "standardEpisodeFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "dailyEpisodeFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "animeEpisodeFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "seriesFolderFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "seasonFolderFormat": {
+            "type": "string",
+            "nullable": true
+          },
+          "specialsFolderFormat": {
             "type": "string",
             "nullable": true
           }
@@ -13187,6 +13559,11 @@
             "format": "int32",
             "nullable": true
           },
+          "namingProfileId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "language": {
             "$ref": "#/components/schemas/Language"
           },
@@ -13351,6 +13728,10 @@
             "nullable": true
           },
           "qualityProfileId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "namingProfileId": {
             "type": "integer",
             "format": "int32"
           },
@@ -14476,6 +14857,12 @@
     },
     {
       "name": "Missing"
+    },
+    {
+      "name": "NamingProfile"
+    },
+    {
+      "name": "NamingProfileSchema"
     },
     {
       "name": "NamingSettings"

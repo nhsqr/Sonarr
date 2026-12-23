@@ -6,6 +6,7 @@ using NzbDrone.Core.MediaCover;
 using NzbDrone.Core.MetadataSource;
 using NzbDrone.Core.Organizer;
 using NzbDrone.Core.Parser;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.SeriesStats;
 using Sonarr.Http;
 using Sonarr.Http.REST;
@@ -18,16 +19,18 @@ namespace Sonarr.Api.V3.Series
         private readonly ISearchForNewSeries _searchProxy;
         private readonly IBuildFileNames _fileNameBuilder;
         private readonly IMapCoversToLocal _coverMapper;
+        private readonly INamingProfileService _namingProfileService;
 
-        public SeriesLookupController(ISearchForNewSeries searchProxy, IBuildFileNames fileNameBuilder, IMapCoversToLocal coverMapper)
+        public SeriesLookupController(ISearchForNewSeries searchProxy, IBuildFileNames fileNameBuilder, IMapCoversToLocal coverMapper, INamingProfileService namingProfileService)
         {
             _searchProxy = searchProxy;
             _fileNameBuilder = fileNameBuilder;
             _coverMapper = coverMapper;
+            _namingProfileService = namingProfileService;
         }
 
         [HttpGet]
-        public IEnumerable<SeriesResource> Search([FromQuery] string term, [FromQuery] int? language = null)
+        public IEnumerable<SeriesResource> Search([FromQuery] string term, [FromQuery] int? language = null, [FromQuery] int? namingProfileId = null)
         {
             var languageId = language ?? Language.English.Id;
             var searchLanguage = Language.All.FirstOrDefault(l => l.Id == languageId);
@@ -37,14 +40,24 @@ namespace Sonarr.Api.V3.Series
                 throw new BadRequestException($"Invalid language: {languageId}");
             }
 
+            if (namingProfileId.HasValue && namingProfileId.Value > 0 && !_namingProfileService.Exists(namingProfileId.Value))
+            {
+                throw new BadRequestException("Naming profile does not exist");
+            }
+
             var tvDbResults = _searchProxy.SearchForNewSeries(term, searchLanguage);
-            return MapToResource(tvDbResults);
+            return MapToResource(tvDbResults, namingProfileId);
         }
 
-        private IEnumerable<SeriesResource> MapToResource(IEnumerable<NzbDrone.Core.Tv.Series> series)
+        private IEnumerable<SeriesResource> MapToResource(IEnumerable<NzbDrone.Core.Tv.Series> series, int? namingProfileId)
         {
             foreach (var currentSeries in series)
             {
+                if (namingProfileId.HasValue && namingProfileId.Value > 0)
+                {
+                    currentSeries.NamingProfileId = namingProfileId.Value;
+                }
+
                 var resource = currentSeries.ToResource();
 
                 _coverMapper.ConvertToLocalUrls(resource.Id, resource.Images, resource.Added);

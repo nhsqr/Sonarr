@@ -8,6 +8,7 @@ using Moq;
 using NUnit.Framework;
 using NzbDrone.Common.Disk;
 using NzbDrone.Core.Organizer;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.RootFolders;
 using NzbDrone.Core.Test.Framework;
 using NzbDrone.Core.Tv;
@@ -37,9 +38,15 @@ namespace NzbDrone.Core.Test.RootFolderTests
                   .Setup(s => s.All())
                   .Returns(new List<RootFolder>());
 
-            Mocker.GetMock<INamingConfigService>()
-                  .Setup(c => c.GetConfig())
-                  .Returns(_namingConfig);
+            Mocker.GetMock<INamingProfileService>()
+                  .Setup(c => c.All())
+                  .Returns(() => new List<NamingProfile>
+                  {
+                      new NamingProfile
+                      {
+                          SeriesFolderFormat = _namingConfig.SeriesFolderFormat
+                      }
+                  });
         }
 
         private void WithNonExistingFolder()

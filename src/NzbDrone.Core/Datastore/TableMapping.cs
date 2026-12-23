@@ -28,10 +28,10 @@ using NzbDrone.Core.Languages;
 using NzbDrone.Core.MediaFiles;
 using NzbDrone.Core.Messaging.Commands;
 using NzbDrone.Core.Notifications;
-using NzbDrone.Core.Organizer;
 using NzbDrone.Core.Parser.Model;
 using NzbDrone.Core.Profiles;
 using NzbDrone.Core.Profiles.Delay;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.Profiles.Qualities;
 using NzbDrone.Core.Profiles.Releases;
 using NzbDrone.Core.Qualities;
@@ -117,7 +117,8 @@ namespace NzbDrone.Core.Datastore
             Mapper.Entity<Series>("Series").RegisterModel()
                   .Ignore(s => s.RootFolderPath)
                   .Ignore(s => s.Translations)
-                  .HasOne(s => s.QualityProfile, s => s.QualityProfileId);
+                  .HasOne(s => s.QualityProfile, s => s.QualityProfileId)
+                  .HasOne(s => s.NamingProfile, s => s.NamingProfileId);
 
             Mapper.Entity<SeriesTranslation>("SeriesTranslations").RegisterModel();
 
@@ -146,8 +147,8 @@ namespace NzbDrone.Core.Datastore
 
             Mapper.Entity<QualityProfile>("QualityProfiles").RegisterModel();
             Mapper.Entity<QualityProfileQualityRank>("QualityProfileQualityRanks").RegisterModel();
+            Mapper.Entity<NamingProfile>("NamingProfiles").RegisterModel();
             Mapper.Entity<Log>("Logs").RegisterModel();
-            Mapper.Entity<NamingConfig>("NamingConfig").RegisterModel();
             Mapper.Entity<Blocklist>("Blocklist").RegisterModel();
             Mapper.Entity<MetadataFile>("MetadataFiles").RegisterModel();
             Mapper.Entity<SubtitleFile>("SubtitleFiles").RegisterModel();

@@ -34,6 +34,7 @@ export interface ImportListModel extends Provider {
   monitorNewItems: MonitorNewItems;
   rootFolderPath: string;
   qualityProfileId: number;
+  namingProfileId: number;
   seriesType: SeriesType;
   language: Language;
   seasonFolder: boolean;

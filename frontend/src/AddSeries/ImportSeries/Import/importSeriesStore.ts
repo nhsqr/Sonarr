@@ -36,6 +36,7 @@ export interface ImportSeriesItem {
   monitor: SeriesMonitor;
   path: string;
   qualityProfileId: number;
+  namingProfileId: number;
   relativePath: string;
   seasonFolder: boolean;
   seasonType: string;
@@ -62,8 +63,13 @@ const importSeriesStore = create<ImportSeriesState>()(() => defaultState);
 export const useEnsureImportSeriesItems = (
   unmappedFolders: UnamppedFolderItem[]
 ) => {
-  const { monitor, qualityProfileId, seriesType, seasonFolder } =
-    useAddSeriesOptions();
+  const {
+    monitor,
+    qualityProfileId,
+    namingProfileId,
+    seriesType,
+    seasonFolder,
+  } = useAddSeriesOptions();
   const language = useAddSeriesLanguage();
 
   useEffect(() => {
@@ -80,6 +86,7 @@ export const useEnsureImportSeriesItems = (
         language,
         monitor,
         qualityProfileId,
+        namingProfileId,
         seriesType,
         seasonFolder,
         seasonType: 'official',
@@ -98,6 +105,7 @@ export const useEnsureImportSeriesItems = (
     language,
     monitor,
     qualityProfileId,
+    namingProfileId,
     seriesType,
     seasonFolder,
   ]);

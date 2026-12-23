@@ -22,6 +22,7 @@ interface SavePayload {
   monitored?: boolean;
   monitorNewItems?: string;
   qualityProfileId?: number;
+  namingProfileId?: number;
   seriesType?: string;
   seasonFolder?: boolean;
   rootFolderPath?: string;
@@ -88,6 +89,9 @@ function EditSeriesModalContent(props: EditSeriesModalContentProps) {
   const [qualityProfileId, setQualityProfileId] = useState<string | number>(
     NO_CHANGE
   );
+  const [namingProfileId, setNamingProfileId] = useState<string | number>(
+    NO_CHANGE
+  );
   const [seriesType, setSeriesType] = useState(NO_CHANGE);
   const [seasonFolder, setSeasonFolder] = useState(NO_CHANGE);
   const [rootFolderPath, setRootFolderPath] = useState(NO_CHANGE);
@@ -119,6 +123,11 @@ function EditSeriesModalContent(props: EditSeriesModalContentProps) {
         payload.qualityProfileId = qualityProfileId as number;
       }
 
+      if (namingProfileId !== NO_CHANGE) {
+        hasChanges = true;
+        payload.namingProfileId = namingProfileId as number;
+      }
+
       if (seriesType !== NO_CHANGE) {
         hasChanges = true;
         payload.seriesType = seriesType;
@@ -146,6 +155,7 @@ function EditSeriesModalContent(props: EditSeriesModalContentProps) {
       monitored,
       monitorNewItems,
       qualityProfileId,
+      namingProfileId,
       seriesType,
       seasonFolder,
       rootFolderPath,
@@ -168,6 +178,9 @@ function EditSeriesModalContent(props: EditSeriesModalContentProps) {
           break;
         case 'qualityProfileId':
           setQualityProfileId(value as string);
+          break;
+        case 'namingProfileId':
+          setNamingProfileId(value as string);
           break;
         case 'seriesType':
           setSeriesType(value as string);
@@ -257,6 +270,19 @@ function EditSeriesModalContent(props: EditSeriesModalContentProps) {
             type={inputTypes.QUALITY_PROFILE_SELECT}
             name="qualityProfileId"
             value={qualityProfileId}
+            includeNoChange={true}
+            includeNoChangeDisabled={false}
+            onChange={onInputChange}
+          />
+        </FormRow>
+
+        <FormRow>
+          <FormLabel>{translate('NamingProfile')}</FormLabel>
+
+          <FormInput
+            type={inputTypes.NAMING_PROFILE_SELECT}
+            name="namingProfileId"
+            value={namingProfileId}
             includeNoChange={true}
             includeNoChangeDisabled={false}
             onChange={onInputChange}

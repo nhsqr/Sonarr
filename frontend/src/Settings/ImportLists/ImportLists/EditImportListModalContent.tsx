@@ -72,6 +72,7 @@ function EditImportListModalContent({
     rootFolderPath,
     monitorNewItems,
     qualityProfileId,
+    namingProfileId,
     seriesType,
     language,
     seasonFolder,
@@ -237,6 +238,19 @@ function EditImportListModalContent({
                 type={inputTypes.QUALITY_PROFILE_SELECT}
                 name="qualityProfileId"
                 {...qualityProfileId}
+                onChange={handleInputChange}
+              />
+            </FormRow>
+
+            <FormRow>
+              <FormLabel>{translate('NamingProfile')}</FormLabel>
+              <FormInputHelpText
+                text={translate('ListNamingProfileHelpText')}
+              />
+              <FormInput
+                type={inputTypes.NAMING_PROFILE_SELECT}
+                name="namingProfileId"
+                {...namingProfileId}
                 onChange={handleInputChange}
               />
             </FormRow>

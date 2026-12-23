@@ -62,6 +62,7 @@ public class SeriesController : RestControllerWithSignalR<SeriesResource, NzbDro
                         SeriesAncestorValidator seriesAncestorValidator,
                         SystemFolderValidator systemFolderValidator,
                         QualityProfileExistsValidator qualityProfileExistsValidator,
+                        NamingProfileExistsValidator namingProfileExistsValidator,
                         RootFolderExistsValidator rootFolderExistsValidator,
                         SeriesFolderAsRootFolderValidator seriesFolderAsRootFolderValidator,
                         SeriesSeasonTypeValidator seriesSeasonTypeValidator)
@@ -103,6 +104,9 @@ public class SeriesController : RestControllerWithSignalR<SeriesResource, NzbDro
         SharedValidator.RuleFor(s => s.QualityProfileId).Cascade(CascadeMode.Stop)
             .ValidId()
             .SetValidator(qualityProfileExistsValidator);
+
+        SharedValidator.RuleFor(s => s.NamingProfileId).Cascade(CascadeMode.Stop)
+            .SetValidator(namingProfileExistsValidator);
 
         SharedValidator.RuleFor(s => s.Language).Cascade(CascadeMode.Stop)
             .NotNull()

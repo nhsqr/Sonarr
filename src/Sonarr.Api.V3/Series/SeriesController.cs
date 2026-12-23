@@ -59,6 +59,7 @@ namespace Sonarr.Api.V3.Series
                             SeriesAncestorValidator seriesAncestorValidator,
                             SystemFolderValidator systemFolderValidator,
                             QualityProfileExistsValidator qualityProfileExistsValidator,
+                            NamingProfileExistsValidator namingProfileExistsValidator,
                             RootFolderExistsValidator rootFolderExistsValidator,
                             SeriesFolderAsRootFolderValidator seriesFolderAsRootFolderValidator)
             : base(signalRBroadcaster)
@@ -99,6 +100,9 @@ namespace Sonarr.Api.V3.Series
             SharedValidator.RuleFor(s => s.QualityProfileId).Cascade(CascadeMode.Stop)
                 .ValidId()
                 .SetValidator(qualityProfileExistsValidator);
+
+            SharedValidator.RuleFor(s => s.NamingProfileId).Cascade(CascadeMode.Stop)
+                .SetValidator(namingProfileExistsValidator);
 
             PostValidator.RuleFor(s => s.Title).NotEmpty();
             PostValidator.RuleFor(s => s.TvdbId).GreaterThan(0).SetValidator(seriesExistsValidator);

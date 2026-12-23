@@ -8,6 +8,7 @@ namespace Sonarr.Api.V3.ImportLists
         public bool? EnableAutomaticAdd { get; set; }
         public string RootFolderPath { get; set; }
         public int? QualityProfileId { get; set; }
+        public int? NamingProfileId { get; set; }
         public TagExistingType? TagExisting { get; set; }
     }
 
@@ -25,6 +26,7 @@ namespace Sonarr.Api.V3.ImportLists
                 existing.EnableAutomaticAdd = resource.EnableAutomaticAdd ?? existing.EnableAutomaticAdd;
                 existing.RootFolderPath = resource.RootFolderPath ?? existing.RootFolderPath;
                 existing.QualityProfileId = resource.QualityProfileId ?? existing.QualityProfileId;
+                existing.NamingProfileId = resource.NamingProfileId ?? existing.NamingProfileId;
                 existing.TagExisting = resource.TagExisting ?? existing.TagExisting;
             });
 

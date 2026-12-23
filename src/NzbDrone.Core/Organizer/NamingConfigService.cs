@@ -1,3 +1,5 @@
+using NzbDrone.Core.Profiles.Naming;
+
 namespace NzbDrone.Core.Organizer
 {
     public interface INamingConfigService
@@ -8,37 +10,35 @@ namespace NzbDrone.Core.Organizer
 
     public class NamingConfigService : INamingConfigService
     {
-        private readonly INamingConfigRepository _repository;
+        private readonly INamingProfileService _namingProfileService;
 
-        public NamingConfigService(INamingConfigRepository repository)
+        public NamingConfigService(INamingProfileService namingProfileService)
         {
-            _repository = repository;
+            _namingProfileService = namingProfileService;
         }
 
         public NamingConfig GetConfig()
         {
-            var config = _repository.SingleOrDefault();
-
-            if (config == null)
-            {
-                lock (_repository)
-                {
-                    config = _repository.SingleOrDefault();
-
-                    if (config == null)
-                    {
-                        _repository.Insert(NamingConfig.Default);
-                        config = _repository.Single();
-                    }
-                }
-            }
-
-            return config;
+            return _namingProfileService.GetDefault();
         }
 
         public void Save(NamingConfig namingConfig)
         {
-            _repository.Upsert(namingConfig);
+            var profile = _namingProfileService.GetDefault();
+
+            profile.RenameEpisodes = namingConfig.RenameEpisodes;
+            profile.ReplaceIllegalCharacters = namingConfig.ReplaceIllegalCharacters;
+            profile.ColonReplacementFormat = namingConfig.ColonReplacementFormat;
+            profile.CustomColonReplacementFormat = namingConfig.CustomColonReplacementFormat;
+            profile.MultiEpisodeStyle = namingConfig.MultiEpisodeStyle;
+            profile.StandardEpisodeFormat = namingConfig.StandardEpisodeFormat;
+            profile.DailyEpisodeFormat = namingConfig.DailyEpisodeFormat;
+            profile.AnimeEpisodeFormat = namingConfig.AnimeEpisodeFormat;
+            profile.SeriesFolderFormat = namingConfig.SeriesFolderFormat;
+            profile.SeasonFolderFormat = namingConfig.SeasonFolderFormat;
+            profile.SpecialsFolderFormat = namingConfig.SpecialsFolderFormat;
+
+            _namingProfileService.Update(profile);
         }
     }
 }

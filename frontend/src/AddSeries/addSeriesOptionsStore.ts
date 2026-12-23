@@ -8,6 +8,7 @@ export interface AddSeriesOptions {
   language: Language | null;
   monitor: SeriesMonitor;
   qualityProfileId: number;
+  namingProfileId: number;
   seriesType: SeriesType;
   seasonFolder: boolean;
   searchForMissingEpisodes: boolean;
@@ -22,6 +23,7 @@ const { useOptions, useOption, setOption } =
       language: null,
       monitor: 'all',
       qualityProfileId: 0,
+      namingProfileId: 0,
       seriesType: 'standard',
       seasonFolder: true,
       searchForMissingEpisodes: false,

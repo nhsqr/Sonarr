@@ -56,6 +56,7 @@ function EditSeriesModalContent({
     monitorNewItems,
     seasonFolder,
     qualityProfileId,
+    namingProfileId,
     seriesType,
     seasonType,
     seasonTypes,
@@ -95,6 +96,7 @@ function EditSeriesModalContent({
         monitorNewItems,
         seasonFolder,
         qualityProfileId,
+        namingProfileId,
         seriesType,
         seasonType,
         language,
@@ -109,6 +111,7 @@ function EditSeriesModalContent({
     monitorNewItems,
     seasonFolder,
     qualityProfileId,
+    namingProfileId,
     seriesType,
     seasonType,
     language,
@@ -244,6 +247,17 @@ function EditSeriesModalContent({
               type={inputTypes.QUALITY_PROFILE_SELECT}
               name="qualityProfileId"
               {...settings.qualityProfileId}
+              onChange={handleInputChange}
+            />
+          </FormRow>
+
+          <FormRow size={sizes.MEDIUM}>
+            <FormLabel>{translate('NamingProfile')}</FormLabel>
+
+            <FormInput
+              type={inputTypes.NAMING_PROFILE_SELECT}
+              name="namingProfileId"
+              {...settings.namingProfileId}
               onChange={handleInputChange}
             />
           </FormRow>

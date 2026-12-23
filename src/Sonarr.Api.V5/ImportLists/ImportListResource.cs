@@ -13,6 +13,7 @@ public class ImportListResource : ProviderResource<ImportListResource>
     public NewItemMonitorTypes MonitorNewItems { get; set; }
     public string? RootFolderPath { get; set; }
     public int QualityProfileId { get; set; }
+    public int NamingProfileId { get; set; }
     public SeriesTypes SeriesType { get; set; }
     public Language? Language { get; set; }
     public bool SeasonFolder { get; set; }
@@ -34,6 +35,7 @@ public class ImportListResourceMapper : ProviderResourceMapper<ImportListResourc
         resource.MonitorNewItems = definition.MonitorNewItems;
         resource.RootFolderPath = definition.RootFolderPath;
         resource.QualityProfileId = definition.QualityProfileId;
+        resource.NamingProfileId = definition.NamingProfileId;
         resource.SeriesType = definition.SeriesType;
         resource.Language = definition.Language;
         resource.SeasonFolder = definition.SeasonFolder;
@@ -55,6 +57,7 @@ public class ImportListResourceMapper : ProviderResourceMapper<ImportListResourc
         definition.MonitorNewItems = resource.MonitorNewItems;
         definition.RootFolderPath = resource.RootFolderPath;
         definition.QualityProfileId = resource.QualityProfileId;
+        definition.NamingProfileId = resource.NamingProfileId;
         definition.SeriesType = resource.SeriesType;
         definition.Language = resource.Language ?? Language.English;
         definition.SeasonFolder = resource.SeasonFolder;

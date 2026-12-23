@@ -9,6 +9,7 @@ public class SeriesEditorResource
     public bool? Monitored { get; set; }
     public NewItemMonitorTypes? MonitorNewItems { get; set; }
     public int? QualityProfileId { get; set; }
+    public int? NamingProfileId { get; set; }
     public Language? Language { get; set; }
     public SeriesTypes? SeriesType { get; set; }
     public bool? SeasonFolder { get; set; }

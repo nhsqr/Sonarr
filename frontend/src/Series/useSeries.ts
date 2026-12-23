@@ -750,6 +750,7 @@ interface SaveSeriesEditorPayload {
   seriesIds: number[];
   monitored?: boolean;
   qualityProfileId?: number;
+  namingProfileId?: number;
   seriesType?: string;
   seasonFolder?: boolean;
   rootFolderPath?: string;

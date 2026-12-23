@@ -41,6 +41,11 @@ namespace Sonarr.Api.V3.Series
                     series.QualityProfileId = resource.QualityProfileId.Value;
                 }
 
+                if (resource.NamingProfileId.HasValue)
+                {
+                    series.NamingProfileId = resource.NamingProfileId.Value;
+                }
+
                 if (resource.SeriesType.HasValue)
                 {
                     series.SeriesType = resource.SeriesType.Value;

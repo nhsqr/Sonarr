@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using NzbDrone.Common.Extensions;
 using NzbDrone.Core.Datastore;
 using NzbDrone.Core.Languages;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.Profiles.Qualities;
 
 namespace NzbDrone.Core.Tv
@@ -39,6 +40,7 @@ namespace NzbDrone.Core.Tv
         public bool Monitored { get; set; }
         public NewItemMonitorTypes MonitorNewItems { get; set; }
         public int QualityProfileId { get; set; }
+        public int NamingProfileId { get; set; }
         public bool SeasonFolder { get; set; }
         public DateTime? LastInfoSync { get; set; }
         public int Runtime { get; set; }
@@ -59,6 +61,7 @@ namespace NzbDrone.Core.Tv
         public DateTime? FirstAired { get; set; }
         public DateTime? LastAired { get; set; }
         public LazyLoaded<QualityProfile> QualityProfile { get; set; }
+        public LazyLoaded<NamingProfile> NamingProfile { get; set; }
         public Language Language { get; set; }
         public Language OriginalLanguage { get; set; }
         public string OriginalCountry { get; set; }
@@ -83,6 +86,7 @@ namespace NzbDrone.Core.Tv
             Seasons = otherSeries.Seasons;
             Path = otherSeries.Path;
             QualityProfileId = otherSeries.QualityProfileId;
+            NamingProfileId = otherSeries.NamingProfileId;
 
             SeasonFolder = otherSeries.SeasonFolder;
             Monitored = otherSeries.Monitored;

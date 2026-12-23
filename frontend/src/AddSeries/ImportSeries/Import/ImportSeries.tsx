@@ -12,6 +12,7 @@ import PageContentBody from 'Components/Page/PageContentBody';
 import PageHeading from 'Components/Page/PageHeading';
 import { kinds } from 'Helpers/Props';
 import useRootFolders, { useRootFolder } from 'RootFolder/useRootFolders';
+import { useNamingProfilesData } from 'Settings/MediaManagement/Naming/useNamingProfiles';
 import { useQualityProfilesData } from 'Settings/Profiles/Quality/useQualityProfiles';
 import translate from 'Utilities/String/translate';
 import ImportSeriesFooter from './ImportSeriesFooter';
@@ -50,8 +51,10 @@ function ImportSeries() {
   }, [rootFolders, rootFolderId]);
 
   const qualityProfiles = useQualityProfilesData();
+  const namingProfiles = useNamingProfilesData();
 
   const defaultQualityProfileId = useAddSeriesOption('qualityProfileId');
+  const defaultNamingProfileId = useAddSeriesOption('namingProfileId');
 
   const scrollerRef = useRef<HTMLDivElement>(null);
 
@@ -78,6 +81,18 @@ function ImportSeries() {
       setAddSeriesOption('qualityProfileId', qualityProfiles[0].id);
     }
   }, [defaultQualityProfileId, qualityProfiles]);
+
+  useEffect(() => {
+    if (
+      namingProfiles.length &&
+      (!defaultNamingProfileId ||
+        !namingProfiles.some((p) => p.id === defaultNamingProfileId))
+    ) {
+      const defaultProfile =
+        namingProfiles.find((p) => p.isDefault) ?? namingProfiles[0];
+      setAddSeriesOption('namingProfileId', defaultProfile.id);
+    }
+  }, [defaultNamingProfileId, namingProfiles]);
 
   return (
     <SelectProvider items={items}>

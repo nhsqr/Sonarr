@@ -7,6 +7,7 @@ import EnhancedSelectInput, {
 } from 'Components/Form/Select/EnhancedSelectInput';
 import LanguageSelectInput from 'Components/Form/Select/LanguageSelectInput';
 import MonitorEpisodesSelectInput from 'Components/Form/Select/MonitorEpisodesSelectInput';
+import NamingProfileSelectInput from 'Components/Form/Select/NamingProfileSelectInput';
 import QualityProfileSelectInput from 'Components/Form/Select/QualityProfileSelectInput';
 import SeasonTypeSelectInput from 'Components/Form/Select/SeasonTypeSelectInput';
 import SeriesTypeSelectInput from 'Components/Form/Select/SeriesTypeSelectInput';
@@ -65,6 +66,7 @@ function ImportSeriesCard({
     language,
     monitor,
     qualityProfileId,
+    namingProfileId,
     seasonFolder,
     seasonType,
     seriesType,
@@ -257,6 +259,20 @@ function ImportSeriesCard({
                 name="qualityProfileId"
                 value={qualityProfileId}
                 modalTitle={translate('QualityProfile')}
+                isDisabled={!selectedSeries}
+                onChange={handleInputChange}
+              />
+            </div>
+
+            <div className={styles.setting}>
+              <div className={styles.settingLabel}>
+                {translate('NamingProfile')}
+              </div>
+
+              <NamingProfileSelectInput
+                name="namingProfileId"
+                value={namingProfileId}
+                modalTitle={translate('NamingProfile')}
                 isDisabled={!selectedSeries}
                 onChange={handleInputChange}
               />

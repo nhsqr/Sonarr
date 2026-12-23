@@ -32,6 +32,7 @@ public class SeriesResource : RestResource
     public string? Path { get; set; }
     public string? PendingPath { get; set; }
     public int QualityProfileId { get; set; }
+    public int NamingProfileId { get; set; }
     public bool SeasonFolder { get; set; }
     public bool Monitored { get; set; }
     public NewItemMonitorTypes MonitorNewItems { get; set; }
@@ -93,6 +94,7 @@ public static class SeriesResourceMapper
             Path = model.Path,
             PendingPath = model.PendingPath,
             QualityProfileId = model.QualityProfileId,
+            NamingProfileId = model.NamingProfileId,
             SeasonFolder = model.SeasonFolder,
             Monitored = model.Monitored,
             MonitorNewItems = model.MonitorNewItems,
@@ -140,6 +142,7 @@ public static class SeriesResourceMapper
             OriginalLanguage = resource.OriginalLanguage,
             Path = resource.Path,
             QualityProfileId = resource.QualityProfileId,
+            NamingProfileId = resource.NamingProfileId,
             SeasonFolder = resource.SeasonFolder,
             Monitored = resource.Monitored,
             MonitorNewItems = resource.MonitorNewItems,
@@ -171,6 +174,11 @@ public static class SeriesResourceMapper
     public static NzbDrone.Core.Tv.Series ToModel(this SeriesResource resource, NzbDrone.Core.Tv.Series series)
     {
         var updatedSeries = resource.ToModel();
+
+        if (updatedSeries.NamingProfileId == 0)
+        {
+            updatedSeries.NamingProfileId = series.NamingProfileId;
+        }
 
         series.ApplyChanges(updatedSeries);
 
