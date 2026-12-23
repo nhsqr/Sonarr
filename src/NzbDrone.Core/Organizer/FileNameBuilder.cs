@@ -13,6 +13,7 @@ using NzbDrone.Common.Extensions;
 using NzbDrone.Core.CustomFormats;
 using NzbDrone.Core.MediaFiles;
 using NzbDrone.Core.MediaFiles.MediaInfo;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.Qualities;
 using NzbDrone.Core.Tv;
 
@@ -28,6 +29,7 @@ namespace NzbDrone.Core.Organizer
         string GetSeasonFolder(Series series, int seasonNumber, NamingConfig namingConfig = null);
         bool RequiresEpisodeTitle(Series series, List<Episode> episodes);
         bool RequiresAbsoluteEpisodeNumber();
+        bool RequiresAbsoluteEpisodeNumber(Series series);
     }
 
     public class FileNameBuilder : IBuildFileNames
@@ -36,6 +38,7 @@ namespace NzbDrone.Core.Organizer
         private const string MediaInfoVideoDynamicRangeTypeToken = "{MediaInfo VideoDynamicRangeType}";
 
         private readonly INamingConfigService _namingConfigService;
+        private readonly INamingProfileService _namingProfileService;
         private readonly IQualityDefinitionService _qualityDefinitionService;
         private readonly IUpdateMediaInfo _mediaInfoUpdater;
         private readonly ICustomFormatCalculationService _formatCalculator;
@@ -116,6 +119,7 @@ namespace NzbDrone.Core.Organizer
         public static readonly ImmutableArray<string> GoodCharacters = ImmutableArray.Create("+", "+", "", "", "!", "-", "", "");
 
         public FileNameBuilder(INamingConfigService namingConfigService,
+                               INamingProfileService namingProfileService,
                                IQualityDefinitionService qualityDefinitionService,
                                ICacheManager cacheManager,
                                IUpdateMediaInfo mediaInfoUpdater,
@@ -123,6 +127,7 @@ namespace NzbDrone.Core.Organizer
                                Logger logger)
         {
             _namingConfigService = namingConfigService;
+            _namingProfileService = namingProfileService;
             _qualityDefinitionService = qualityDefinitionService;
             _mediaInfoUpdater = mediaInfoUpdater;
             _formatCalculator = formatCalculator;
@@ -136,10 +141,7 @@ namespace NzbDrone.Core.Organizer
 
         private string BuildFileName(List<Episode> episodes, Series series, EpisodeFile episodeFile, string extension, int maxPath, NamingConfig namingConfig = null, List<CustomFormat> customFormats = null)
         {
-            if (namingConfig == null)
-            {
-                namingConfig = _namingConfigService.GetConfig();
-            }
+            namingConfig = ResolveNamingConfig(series, namingConfig);
 
             if (!namingConfig.RenameEpisodes)
             {
@@ -172,7 +174,7 @@ namespace NzbDrone.Core.Organizer
 
             if (series.SeriesType == SeriesTypes.Anime &&
                 (episodes.All(e => e.AbsoluteEpisodeNumber.HasValue) ||
-                !RequiresAbsoluteEpisodeNumber()))
+                !RequiresAbsoluteEpisodeNumber(series)))
             {
                 pattern = namingConfig.AnimeEpisodeFormat;
             }
@@ -263,10 +265,7 @@ namespace NzbDrone.Core.Organizer
 
         public string GetSeriesFolder(Series series, string title, NamingConfig namingConfig = null)
         {
-            if (namingConfig == null)
-            {
-                namingConfig = _namingConfigService.GetConfig();
-            }
+            namingConfig = ResolveNamingConfig(series, namingConfig);
 
             var tokenHandlers = new Dictionary<string, Func<TokenMatch, string>>(FileNameBuilderTokenEqualityComparer.Instance);
 
@@ -284,10 +283,7 @@ namespace NzbDrone.Core.Organizer
 
         public string GetSeasonFolder(Series series, int seasonNumber, NamingConfig namingConfig = null)
         {
-            if (namingConfig == null)
-            {
-                namingConfig = _namingConfigService.GetConfig();
-            }
+            namingConfig = ResolveNamingConfig(series, namingConfig);
 
             var title = series.Seasons.FirstOrDefault(s => s.SeasonNumber == seasonNumber)?.Title;
             var tokenHandlers = new Dictionary<string, Func<TokenMatch, string>>(FileNameBuilderTokenEqualityComparer.Instance);
@@ -406,7 +402,7 @@ namespace NzbDrone.Core.Organizer
 
         public bool RequiresEpisodeTitle(Series series, List<Episode> episodes)
         {
-            var namingConfig = _namingConfigService.GetConfig();
+            var namingConfig = ResolveNamingConfig(series, null);
             var pattern = namingConfig.StandardEpisodeFormat;
 
             if (!namingConfig.RenameEpisodes)
@@ -445,7 +441,12 @@ namespace NzbDrone.Core.Organizer
 
         public bool RequiresAbsoluteEpisodeNumber()
         {
-            var namingConfig = _namingConfigService.GetConfig();
+            return RequiresAbsoluteEpisodeNumber(null);
+        }
+
+        public bool RequiresAbsoluteEpisodeNumber(Series series)
+        {
+            var namingConfig = ResolveNamingConfig(series, null);
             var pattern = namingConfig.AnimeEpisodeFormat;
 
             return _requiresAbsoluteEpisodeNumberCache.Get(pattern, () =>
@@ -454,6 +455,34 @@ namespace NzbDrone.Core.Organizer
 
                 return matches.Count > 0;
             });
+        }
+
+        private NamingConfig ResolveNamingConfig(Series series, NamingConfig namingConfig)
+        {
+            if (namingConfig != null)
+            {
+                return namingConfig;
+            }
+
+            if (series != null)
+            {
+                if (series.NamingProfile != null && series.NamingProfile.IsLoaded && series.NamingProfile.Value != null)
+                {
+                    return series.NamingProfile.Value;
+                }
+
+                if (series.NamingProfileId > 0)
+                {
+                    var profile = _namingProfileService.Find(series.NamingProfileId);
+
+                    if (profile != null)
+                    {
+                        return profile;
+                    }
+                }
+            }
+
+            return _namingConfigService.GetConfig();
         }
 
         private void AddSeriesTokens(Dictionary<string, Func<TokenMatch, string>> tokenHandlers, Series series, string title)

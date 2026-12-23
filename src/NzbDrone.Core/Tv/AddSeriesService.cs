@@ -11,6 +11,7 @@ using NzbDrone.Core.Exceptions;
 using NzbDrone.Core.MetadataSource;
 using NzbDrone.Core.Organizer;
 using NzbDrone.Core.Parser;
+using NzbDrone.Core.Profiles.Naming;
 
 namespace NzbDrone.Core.Tv
 {
@@ -26,18 +27,21 @@ namespace NzbDrone.Core.Tv
         private readonly IProvideSeriesInfo _seriesInfo;
         private readonly IBuildFileNames _fileNameBuilder;
         private readonly IAddSeriesValidator _addSeriesValidator;
+        private readonly INamingProfileService _namingProfileService;
         private readonly Logger _logger;
 
         public AddSeriesService(ISeriesService seriesService,
                                 IProvideSeriesInfo seriesInfo,
                                 IBuildFileNames fileNameBuilder,
                                 IAddSeriesValidator addSeriesValidator,
+                                INamingProfileService namingProfileService,
                                 Logger logger)
         {
             _seriesService = seriesService;
             _seriesInfo = seriesInfo;
             _fileNameBuilder = fileNameBuilder;
             _addSeriesValidator = addSeriesValidator;
+            _namingProfileService = namingProfileService;
             _logger = logger;
         }
 
@@ -46,6 +50,7 @@ namespace NzbDrone.Core.Tv
             Ensure.That(newSeries, () => newSeries).IsNotNull();
 
             newSeries = AddSkyhookData(newSeries);
+            EnsureNamingProfile(newSeries);
             newSeries = SetPropertiesAndValidate(newSeries);
 
             _logger.Info("Adding Series {0} Path: [{1}]", newSeries, newSeries.Path);
@@ -74,6 +79,7 @@ namespace NzbDrone.Core.Tv
                 try
                 {
                     var series = AddSkyhookData(s);
+                    EnsureNamingProfile(series);
                     series = SetPropertiesAndValidate(series);
                     series.Added = added;
                     if (existingSeriesTvdbIds.ContainsValue(series.TvdbId))
@@ -130,6 +136,14 @@ namespace NzbDrone.Core.Tv
             series.ApplyChanges(newSeries);
 
             return series;
+        }
+
+        private void EnsureNamingProfile(Series series)
+        {
+            if (series.NamingProfileId == 0)
+            {
+                series.NamingProfileId = _namingProfileService.GetDefault().Id;
+            }
         }
 
         private Series SetPropertiesAndValidate(Series newSeries)

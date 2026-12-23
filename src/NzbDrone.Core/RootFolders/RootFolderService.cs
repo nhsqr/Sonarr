@@ -8,7 +8,7 @@ using NzbDrone.Common;
 using NzbDrone.Common.Cache;
 using NzbDrone.Common.Disk;
 using NzbDrone.Common.Extensions;
-using NzbDrone.Core.Organizer;
+using NzbDrone.Core.Profiles.Naming;
 using NzbDrone.Core.Tv;
 
 namespace NzbDrone.Core.RootFolders
@@ -28,7 +28,7 @@ namespace NzbDrone.Core.RootFolders
         private readonly IRootFolderRepository _rootFolderRepository;
         private readonly IDiskProvider _diskProvider;
         private readonly ISeriesRepository _seriesRepository;
-        private readonly INamingConfigService _namingConfigService;
+        private readonly INamingProfileService _namingProfileService;
         private readonly Logger _logger;
 
         private readonly ICached<string> _cache;
@@ -49,14 +49,14 @@ namespace NzbDrone.Core.RootFolders
         public RootFolderService(IRootFolderRepository rootFolderRepository,
                                  IDiskProvider diskProvider,
                                  ISeriesRepository seriesRepository,
-                                 INamingConfigService namingConfigService,
+                                 INamingProfileService namingProfileService,
                                  ICacheManager cacheManager,
                                  Logger logger)
         {
             _rootFolderRepository = rootFolderRepository;
             _diskProvider = diskProvider;
             _seriesRepository = seriesRepository;
-            _namingConfigService = namingConfigService;
+            _namingProfileService = namingProfileService;
             _logger = logger;
 
             _cache = cacheManager.GetCache<string>(GetType());
@@ -151,7 +151,10 @@ namespace NzbDrone.Core.RootFolders
                 return results;
             }
 
-            var subFolderDepth = _namingConfigService.GetConfig().SeriesFolderFormat.Count(f => f == Path.DirectorySeparatorChar);
+            var profiles = _namingProfileService.All();
+            var subFolderDepth = profiles.Any()
+                ? profiles.Max(p => (p.SeriesFolderFormat ?? string.Empty).Count(f => f == Path.DirectorySeparatorChar))
+                : 0;
             var possibleSeriesFolders = _diskProvider.GetDirectories(path).ToList();
 
             if (subFolderDepth > 0)
