@@ -45,12 +45,12 @@ namespace NzbDrone.Core.Datastore.Migration
             if (existing != null)
             {
                 conn.Execute(@"INSERT INTO ""NamingProfiles"" (
-                                    ""Id"", ""Name"", ""IsDefault"", ""RenameEpisodes"", ""ReplaceIllegalCharacters"",
+                                    ""Name"", ""IsDefault"", ""RenameEpisodes"", ""ReplaceIllegalCharacters"",
                                     ""ColonReplacementFormat"", ""CustomColonReplacementFormat"", ""MultiEpisodeStyle"",
                                     ""StandardEpisodeFormat"", ""DailyEpisodeFormat"", ""AnimeEpisodeFormat"",
                                     ""SeriesFolderFormat"", ""SeasonFolderFormat"", ""SpecialsFolderFormat"")
                                VALUES (
-                                    1, @Name, @IsDefault, @RenameEpisodes, @ReplaceIllegalCharacters,
+                                    @Name, @IsDefault, @RenameEpisodes, @ReplaceIllegalCharacters,
                                     @ColonReplacementFormat, @CustomColonReplacementFormat, @MultiEpisodeStyle,
                                     @StandardEpisodeFormat, @DailyEpisodeFormat, @AnimeEpisodeFormat,
                                     @SeriesFolderFormat, @SeasonFolderFormat, @SpecialsFolderFormat)",
@@ -75,12 +75,12 @@ namespace NzbDrone.Core.Datastore.Migration
             else
             {
                 conn.Execute(@"INSERT INTO ""NamingProfiles"" (
-                                    ""Id"", ""Name"", ""IsDefault"", ""RenameEpisodes"", ""ReplaceIllegalCharacters"",
+                                    ""Name"", ""IsDefault"", ""RenameEpisodes"", ""ReplaceIllegalCharacters"",
                                     ""ColonReplacementFormat"", ""CustomColonReplacementFormat"", ""MultiEpisodeStyle"",
                                     ""StandardEpisodeFormat"", ""DailyEpisodeFormat"", ""AnimeEpisodeFormat"",
                                     ""SeriesFolderFormat"", ""SeasonFolderFormat"", ""SpecialsFolderFormat"")
                                VALUES (
-                                    1, @Name, @IsDefault, @RenameEpisodes, @ReplaceIllegalCharacters,
+                                    @Name, @IsDefault, @RenameEpisodes, @ReplaceIllegalCharacters,
                                     @ColonReplacementFormat, @CustomColonReplacementFormat, @MultiEpisodeStyle,
                                     @StandardEpisodeFormat, @DailyEpisodeFormat, @AnimeEpisodeFormat,
                                     @SeriesFolderFormat, @SeasonFolderFormat, @SpecialsFolderFormat)",

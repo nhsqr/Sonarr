@@ -73,6 +73,7 @@ namespace NzbDrone.Core.Test.Datastore.Migration
             });
 
             var profile = db.Query<NamingProfile242>("SELECT \"Id\", \"Name\", \"IsDefault\", \"RenameEpisodes\", \"AnimeEpisodeFormat\" FROM \"NamingProfiles\"").Single();
+            profile.Id.Should().Be(1);
             profile.Name.Should().Be("Default");
             profile.IsDefault.Should().BeTrue();
             profile.RenameEpisodes.Should().BeTrue();
@@ -80,7 +81,7 @@ namespace NzbDrone.Core.Test.Datastore.Migration
 
             db.QuerySingle<int>("SELECT \"NamingProfileId\" FROM \"Series\"").Should().Be(1);
             db.QuerySingle<int>("SELECT \"NamingProfileId\" FROM \"ImportLists\"").Should().Be(1);
-            db.QuerySingle<int>("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='NamingConfig'").Should().Be(0);
+            CountTables(db, "NamingConfig").Should().Be(0);
         }
 
         [Test]
@@ -92,6 +93,20 @@ namespace NzbDrone.Core.Test.Datastore.Migration
             profile.Name.Should().Be("Default");
             profile.IsDefault.Should().BeTrue();
             profile.Id.Should().Be(1);
+        }
+
+        private static int CountTables(System.Data.IDbConnection db, string tableName)
+        {
+            if (db is Npgsql.NpgsqlConnection)
+            {
+                return db.QuerySingle<int>(
+                    "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = 'public' AND table_name = @tableName",
+                    new { tableName });
+            }
+
+            return db.QuerySingle<int>(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = @tableName",
+                new { tableName });
         }
     }
 
