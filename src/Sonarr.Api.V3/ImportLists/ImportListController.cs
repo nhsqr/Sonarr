@@ -16,7 +16,8 @@ namespace Sonarr.Api.V3.ImportLists
         public ImportListController(IBroadcastSignalRMessage signalRBroadcaster,
             IImportListFactory importListFactory,
             RootFolderExistsValidator rootFolderExistsValidator,
-            QualityProfileExistsValidator qualityProfileExistsValidator)
+            QualityProfileExistsValidator qualityProfileExistsValidator,
+            NamingProfileExistsValidator namingProfileExistsValidator)
             : base(signalRBroadcaster, importListFactory, "importlist", ResourceMapper, BulkResourceMapper)
         {
             SharedValidator.RuleFor(c => c.RootFolderPath).Cascade(CascadeMode.Stop)
@@ -26,6 +27,9 @@ namespace Sonarr.Api.V3.ImportLists
             SharedValidator.RuleFor(c => c.QualityProfileId).Cascade(CascadeMode.Stop)
                 .ValidId()
                 .SetValidator(qualityProfileExistsValidator);
+
+            SharedValidator.RuleFor(c => c.NamingProfileId).Cascade(CascadeMode.Stop)
+                .SetValidator(namingProfileExistsValidator);
         }
     }
 }

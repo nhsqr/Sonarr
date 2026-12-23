@@ -7,7 +7,7 @@ namespace Sonarr.Api.V3.Series
 {
     public class SeriesEditorValidator : AbstractValidator<NzbDrone.Core.Tv.Series>
     {
-        public SeriesEditorValidator(RootFolderExistsValidator rootFolderExistsValidator, QualityProfileExistsValidator qualityProfileExistsValidator)
+        public SeriesEditorValidator(RootFolderExistsValidator rootFolderExistsValidator, QualityProfileExistsValidator qualityProfileExistsValidator, NamingProfileExistsValidator namingProfileExistsValidator)
         {
             RuleFor(s => s.RootFolderPath).Cascade(CascadeMode.Stop)
                 .IsValidPath()
@@ -17,6 +17,10 @@ namespace Sonarr.Api.V3.Series
             RuleFor(c => c.QualityProfileId).Cascade(CascadeMode.Stop)
                 .ValidId()
                 .SetValidator(qualityProfileExistsValidator);
+
+            RuleFor(c => c.NamingProfileId).Cascade(CascadeMode.Stop)
+                .ValidId()
+                .SetValidator(namingProfileExistsValidator);
         }
     }
 }

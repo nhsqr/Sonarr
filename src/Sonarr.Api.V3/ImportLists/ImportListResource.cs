@@ -13,6 +13,7 @@ namespace Sonarr.Api.V3.ImportLists
         public NewItemMonitorTypes MonitorNewItems { get; set; }
         public string RootFolderPath { get; set; }
         public int QualityProfileId { get; set; }
+        public int NamingProfileId { get; set; }
         public SeriesTypes SeriesType { get; set; }
         public Language Language { get; set; }
         public bool SeasonFolder { get; set; }
@@ -39,6 +40,7 @@ namespace Sonarr.Api.V3.ImportLists
             resource.MonitorNewItems = definition.MonitorNewItems;
             resource.RootFolderPath = definition.RootFolderPath;
             resource.QualityProfileId = definition.QualityProfileId;
+            resource.NamingProfileId = definition.NamingProfileId;
             resource.SeriesType = definition.SeriesType;
             resource.Language = definition.Language;
             resource.SeasonFolder = definition.SeasonFolder;
@@ -65,6 +67,7 @@ namespace Sonarr.Api.V3.ImportLists
             definition.MonitorNewItems = resource.MonitorNewItems;
             definition.RootFolderPath = resource.RootFolderPath;
             definition.QualityProfileId = resource.QualityProfileId;
+            definition.NamingProfileId = resource.NamingProfileId;
             definition.SeriesType = resource.SeriesType;
             definition.Language = resource.Language ?? Language.English;
             definition.SeasonFolder = resource.SeasonFolder;

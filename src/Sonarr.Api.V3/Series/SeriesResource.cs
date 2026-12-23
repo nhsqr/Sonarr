@@ -44,6 +44,7 @@ namespace Sonarr.Api.V3.Series
         public string Path { get; set; }
         public string PendingPath { get; set; }
         public int QualityProfileId { get; set; }
+        public int NamingProfileId { get; set; }
 
         // Editing Only
         public bool SeasonFolder { get; set; }
@@ -123,6 +124,7 @@ namespace Sonarr.Api.V3.Series
                        Path = model.Path,
                        PendingPath = model.PendingPath,
                        QualityProfileId = model.QualityProfileId,
+                       NamingProfileId = model.NamingProfileId,
 
                        SeasonFolder = model.SeasonFolder,
                        Monitored = model.Monitored,
@@ -195,6 +197,7 @@ namespace Sonarr.Api.V3.Series
 
                        Path = resource.Path,
                        QualityProfileId = resource.QualityProfileId,
+                       NamingProfileId = resource.NamingProfileId,
 
                        SeasonFolder = resource.SeasonFolder,
                        Monitored = resource.Monitored,
@@ -227,6 +230,11 @@ namespace Sonarr.Api.V3.Series
         public static NzbDrone.Core.Tv.Series ToModel(this SeriesResource resource, NzbDrone.Core.Tv.Series series)
         {
             var updatedSeries = resource.ToModel();
+
+            if (updatedSeries.NamingProfileId == 0)
+            {
+                updatedSeries.NamingProfileId = series.NamingProfileId;
+            }
 
             series.ApplyChanges(updatedSeries);
 
