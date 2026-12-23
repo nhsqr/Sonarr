@@ -41,6 +41,7 @@ jobs:
             rm -rf "_output/net10.0/${rid}"
             dotnet publish src/NzbDrone.Console/Sonarr.Console.csproj \
               -c Release \
+              -f net10.0 \
               -r "${rid}" \
               --self-contained true \
               -o "docker-context/${arch}"
