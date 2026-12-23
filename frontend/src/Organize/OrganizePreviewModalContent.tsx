@@ -14,7 +14,7 @@ import ModalHeader from 'Components/Modal/ModalHeader';
 import { kinds } from 'Helpers/Props';
 import formatSeason from 'Season/formatSeason';
 import { useSingleSeries } from 'Series/useSeries';
-import { useNamingSettings } from 'Settings/MediaManagement/Naming/useNamingSettings';
+import { useNamingProfiles } from 'Settings/MediaManagement/Naming/useNamingProfiles';
 import { CheckInputChanged } from 'typings/inputs';
 import translate from 'Utilities/String/translate';
 import OrganizePreviewRow from './OrganizePreviewRow';
@@ -54,19 +54,23 @@ function OrganizePreviewModalContentInner({
     isFetching: isNamingFetching,
     isFetched: isNamingFetched,
     error: namingError,
-    data: naming,
-  } = useNamingSettings();
+    data: namingProfiles,
+  } = useNamingProfiles();
 
   const series = useSingleSeries(seriesId)!;
 
   const { allSelected, allUnselected, getSelectedIds, selectAll, unselectAll } =
     useSelect<OrganizePreviewModel>();
 
+  const naming =
+    namingProfiles.find((profile) => profile.id === series.namingProfileId) ??
+    namingProfiles.find((profile) => profile.isDefault);
+
   const isFetching = isPreviewFetching || isNamingFetching;
-  const isPopulated = isPreviewFetched && isNamingFetched;
+  const isPopulated = isPreviewFetched && isNamingFetched && !!naming;
   const error = previewError || namingError;
-  const { renameEpisodes } = naming;
-  const episodeFormat = naming[`${series.seriesType}EpisodeFormat`];
+  const renameEpisodes = naming?.renameEpisodes;
+  const episodeFormat = naming?.[`${series.seriesType}EpisodeFormat`] ?? '';
 
   const selectAllValue = getValue(allSelected, allUnselected);
 
