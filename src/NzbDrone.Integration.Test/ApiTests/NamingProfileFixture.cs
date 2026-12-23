@@ -1,9 +1,12 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using FluentAssertions;
 using NUnit.Framework;
 using NzbDrone.Test.Common;
+using Sonarr.Api.V3.Config;
 using Sonarr.Api.V3.Profiles.Naming;
+using Sonarr.Api.V3.Series;
 
 namespace NzbDrone.Integration.Test.ApiTests
 {
@@ -67,6 +70,46 @@ namespace NzbDrone.Integration.Test.ApiTests
             NamingConfig.Put(config);
 
             NamingProfiles.Get(defaultProfile.Id).StandardEpisodeFormat.Should().Be(config.StandardEpisodeFormat);
+        }
+
+        [Test]
+        public void lookup_should_use_requested_naming_profile_for_folder()
+        {
+            var defaultProfile = NamingProfiles.All().Single(p => p.IsDefault);
+            defaultProfile.SeriesFolderFormat = "{Series Title}";
+            NamingProfiles.Put(defaultProfile);
+
+            var schema = GetSchema();
+            schema.Name = "Lookup Folder";
+            schema.SeriesFolderFormat = "{Series Title} [Alt]";
+            var profile = NamingProfiles.Post(schema);
+
+            var request = Series.BuildRequest("lookup");
+            request.AddQueryParameter("term", "tvdb:78874");
+            request.AddQueryParameter("namingProfileId", profile.Id.ToString());
+            var series = Series.Get<List<SeriesResource>>(request).First();
+
+            series.Folder.Should().Be("Firefly [Alt]");
+
+            NamingProfiles.Delete(profile.Id);
+        }
+
+        [Test]
+        public void examples_should_load_profile_when_only_id_is_provided()
+        {
+            var schema = GetSchema();
+            schema.Name = "Examples Profile";
+            schema.RenameEpisodes = true;
+            schema.StandardEpisodeFormat = "STD {Series Title} S{season:00}E{episode:00}";
+            var profile = NamingProfiles.Post(schema);
+
+            var request = NamingProfiles.BuildRequest("examples");
+            request.AddQueryParameter("id", profile.Id.ToString());
+            var examples = NamingProfiles.Get<NamingExampleResource>(request);
+
+            examples.SingleEpisodeExample.Should().StartWith("STD ");
+
+            NamingProfiles.Delete(profile.Id);
         }
 
         [Test]

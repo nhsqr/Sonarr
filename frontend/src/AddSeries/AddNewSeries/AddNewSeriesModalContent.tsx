@@ -33,7 +33,7 @@ import { useIsWindows } from 'System/Status/useSystemStatus';
 import { InputChanged } from 'typings/inputs';
 import selectSettings from 'Utilities/selectSettings';
 import translate from 'Utilities/String/translate';
-import { useAddSeries } from './useAddSeries';
+import { useAddSeries, useLookupSeries } from './useAddSeries';
 import styles from './AddNewSeriesModalContent.module.css';
 
 export interface AddNewSeriesModalContentProps {
@@ -55,8 +55,6 @@ function AddNewSeriesModalContent({
     images,
     seasonTypes,
     translations,
-    folder: originalFolder,
-    folders,
   } = series;
   const options = useAddSeriesOptions();
   const { preferredMetadataLanguage } = useMetadataSourceSettingsValues();
@@ -114,9 +112,17 @@ function AddNewSeriesModalContent({
   const translation = translations.find((t) => t.language.id === language.id);
   const title = translation?.title ?? originalTitle ?? lookupTitle;
   const overview = translation?.overview ?? lookupOverview;
+  const { data: profileLookup } = useLookupSeries(
+    series.tvdbId ? `tvdb:${series.tvdbId}` : '',
+    language,
+    !!series.tvdbId,
+    namingProfileId.value
+  );
+  const previewSeries =
+    profileLookup.find((item) => item.tvdbId === series.tvdbId) ?? series;
   const folder =
-    folders.find((f) => f.language.id === language.id)?.folder ??
-    originalFolder;
+    previewSeries.folders.find((f) => f.language.id === language.id)?.folder ??
+    previewSeries.folder;
 
   const handleInputChange = useCallback(
     ({ name, value }: InputChanged<string | number | boolean | number[]>) => {

@@ -82,9 +82,9 @@ namespace Sonarr.Api.V3.Profiles.Naming
         [HttpGet("examples")]
         public object GetExamples([FromQuery] NamingProfileResource settings)
         {
-            if (settings.Id == 0 && settings.StandardEpisodeFormat.IsNullOrWhiteSpace())
+            if (settings.StandardEpisodeFormat.IsNullOrWhiteSpace())
             {
-                settings = _profileService.GetDefault().ToResource();
+                settings = (settings.Id > 0 ? _profileService.Get(settings.Id) : _profileService.GetDefault()).ToResource();
             }
 
             var nameSpec = settings.ToModel();

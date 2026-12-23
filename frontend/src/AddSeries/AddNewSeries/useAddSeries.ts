@@ -22,13 +22,15 @@ const DEFAULT_SERIES: AddSeries[] = [];
 export const useLookupSeries = (
   query: string,
   language: Language,
-  isEnabled = true
+  isEnabled = true,
+  namingProfileId?: number
 ) => {
   const result = useApiQuery<AddSeries[]>({
     path: '/series/lookup',
     queryParams: {
       term: query,
       language: language.id,
+      ...(namingProfileId ? { namingProfileId } : {}),
     },
     queryOptions: {
       enabled: isEnabled && !!query,
